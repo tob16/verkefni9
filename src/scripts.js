@@ -1,47 +1,15 @@
+import { searchFrom } from "./lib/art.js";
 import { el } from "./lib/elements.js";
-import { sleep } from "./lib/helpers.js";
 
 const artSearcher = document.querySelector(".art-searcher");
 
-const statusElement = el("p", {}, "Sláðu inn leitarorð til að byrja");
-const resultsElement = el("ul");
-const resultElement = el("div", {}, statusElement, resultsElement);
+const id = new URLSearchParams(window.location.search).get("id");
 
-const inputElement = document.createElement("input");
-inputElement.setAttribute("name", "query");
-
-function empty(element) {
-  element.innerHTML = "";
+if (artSearcher instanceof HTMLElement) {
+if (id) {
+    const artworkEl = el("p", {}, "Sýna listaverk með id" + id);
+    artSearcher?.appendChild(artworkEl);
+} else {
+searchFrom(artSearcher);
 }
-
-/**
- * 
- * @param {Event} e Form submit event.
- */
-async function onSubmitHandler(e) {
-    e.preventDefault();
-    empty(resultsElement);
-
-    const query = inputElement.value;
-    debugger
-    statusElement.textContent = `Leita að ${query}...`;
-
-    await sleep(2);
-
-    statusElement.textContent = `Leitarniðurstöður fyrir ${query}:`;
-
-    const resultItem = el("li", {}, query);
-    resultsElement.appendChild(resultItem);
 }
-
-const formElement = el(
-    "form", 
-    { submit: onSubmitHandler }, 
-    el("label", {}, "leitarorð"), 
-    inputElement, 
-    el ("button", {type: "submit"}, "leita")
-);
-
-
-artSearcher?.appendChild(formElement);
-artSearcher?.appendChild(resultElement);
